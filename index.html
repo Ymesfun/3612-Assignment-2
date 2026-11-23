@@ -1,91 +1,56 @@
 <!DOCTYPE html>
 <head>
-    <meta charset="utf-8">
-    <title>Comp 3612 Assignment 1</title>
+    <script src="app.js"></script>
     <link href="styles.css" rel="stylesheet">
-
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width", initial-scale="1.0">
+    <title>Comp 3612 Assignment 2</title>
 </head>
-<body>
-    <main>
-        <header>
-            <img src="#" alt="Our logo">
-            <nav>
-                <a href="home">Home</a>
-                <a href="browse">Browse</a>
-                <a href="products">Category</a>
-                <a href="about">About</a>
+<body class="min-h-screen flex flex-col">
+    <header class="top-0 z-10 shadow-md">
+
+            <nav id="mainNav" class="grid grid-cols-3 items-center text-white bg-slate-900 px-6 py-4">
+                <div class="justify-self-start">
+                <button type="button" id="home-logo" class="text-black">
+                    <p>Home</p>
+                </button>
+                </div>
+                <div class="justify-self-center flex items-center gap-6"> 
+                    <button id="homeNav" class="hover:text-slate-500 cursor-pointer">Home</button>
+                    <button id="browseNav" class="hover:text-slate-500 cursor-pointer">Browse</button>
+                    <button id="productsNav" class="hover:text-slate-500 cursor-pointer">Category</button>
+                    <button id="aboutNav" class="hover:text-slate-500 cursor-pointer">About</button>
+                </div>
+                <div class="justify-self-end">
+                    <button data-view="cart" class="hover:bg-sky-500 px-3 py-1.5 rounded-lg font-medium flex items-center gap-2 cursor-pointer">
+                        <h2>🛒 Cart</h2>
+                        <div id="cartCount">0</div>
+                    </button>
+                </div>
             </nav>
-            <div class="cart-panel">
-                <div class="cart-header">
-                    <h2>🛒 Cart</h2>
-                    <div class="cart-count" id="cartCount">0</div>
-                </div>
-                
-                <div class="cart-items" id="cartItems"> #!Remove Later! !!!!!!!!!!!!!
-                    <div class="empty-cart">Your cart is empty</div>
-                </div>
-            </div>
-            <p>Cart</p> #use lab 5 div!!!!!!!!!!!!!
-        </header>
-        <article id="home">
-            <header>
-                <img src="#" alt="Our logo">
-                <nav>
-                    <a href="home">Home</a>
-                    <a href="browse">Browse</a>
-                    <a href="products">Category</a>
-                    <a href="about">About</a>
-                </nav>
-            </header>
-            <h1>You're in home!</h1>
+    </header>
+    <main>
+        <article id="home" class="view flex-1">
+            <h1 class="font-bold">Welcome to the Store</h1> <!--Todo: Add some actual content here-->
         </article>
-        <article id="browse">
-            <header>
-                <img src="#" alt="Our logo">
-                <nav>
-                    <a href="home">Home</a>
-                    <a href="browse">Browse</a>
-                    <a href="products">Category</a>
-                    <a href="about">About</a>
-                </nav>
-            </header>    
+        <article id="category" class="view hidden">   
+            <h1>You're in category!</h1>
+            <div id="categoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"></div>
+        </article>
+        <article id="browse" class="view hidden">   
             <h1>You're in browse!</h1>
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"></div>
         </article>
-        <article id="product">
-            <header>
-                <img src="#" alt="Our logo">
-                <nav>
-                    <a href="home">Home</a>
-                    <a href="browse">Browse</a>
-                    <a href="products">Category</a>
-                    <a href="about">About</a>
-                </nav>
-            </header>
-            <h1>You're in Products</h1>
+        <article id="product" class="view hidden">
+            <h1>Browse Product</h1>
         </article>
-        <article id="cart">
-            <header>
-                <img src="#" alt="Our logo">
-                <nav>
-                    <a href="home">Home</a>
-                    <a href="browse">Browse</a>
-                    <a href="products">Category</a>
-                    <a href="about">About</a>
-                </nav>
-            </header>
+        <article id="cart" class="view hidden">
             <h1>Shopping Cart</h1>
         </article> 
-        <article id="about">
-            <header>
-                <img src="#" alt="Our logo">
-                <nav>
-                    <a href="home">Home</a>
-                    <a href="browse">Browse</a>
-                    <a href="products">Category</a>
-                    <a href="about">About</a>
-                </nav>
-            </header>
+        <article id="about" class="view hidden">
             <h1>About Us</h1>
+            <p>This is our attempt to do well in COMP 3612's 2nd assignment, using javascript to make a single page application.</p>
         </article>
     </main>
 </body>
