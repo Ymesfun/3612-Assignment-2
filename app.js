@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const url = "https://dummyjson.com/products/#";
     let products = [];
     let current = "home";
-    const categorySet = new set();
     function setView(newView){
         if (!newView || newView === currentView){
             return;
@@ -47,6 +46,10 @@ document.addEventListener('DOMContentLoaded', () => {
             })
         }
     }
+    pages = document.querySelectorAll("article")
+    for(const p of pages){
+
+    } 
 
 
 });
