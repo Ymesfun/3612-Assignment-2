@@ -17,15 +17,15 @@
                 </button>
                 </div>
                 <div class="justify-self-center flex items-center gap-6"> 
-                    <button id="homeNav" class="hover:text-slate-500 cursor-pointer">Home</button>
-                    <button id="browseNav" class="hover:text-slate-500 cursor-pointer">Browse</button>
-                    <button id="productsNav" class="hover:text-slate-500 cursor-pointer">Category</button>
-                    <button id="aboutNav" class="hover:text-slate-500 cursor-pointer">About</button>
+                    <button type="button" data-view="home" class="hover:text-slate-500 cursor-pointer">Home</button>
+                    <button type="button" data-view="browse" class="hover:text-slate-500 cursor-pointer">Browse</button>
+                    <button type="button" data-view="category" class="hover:text-slate-500 cursor-pointer">Category</button>
+                    <button id="about" class="hover:text-slate-500 cursor-pointer">About</button>
                 </div>
                 <div class="justify-self-end">
-                    <button data-view="cart" class="hover:bg-sky-500 px-3 py-1.5 rounded-lg font-medium flex items-center gap-2 cursor-pointer">
-                        <h2>🛒 Cart</h2>
-                        <div id="cartCount">0</div>
+                    <button type="button" data-view="cart" class="hover:bg-sky-500 px-3 py-1.5 rounded-lg font-medium flex items-center gap-2 cursor-pointer">
+                        <span>🛒 Cart</span>
+                        <span id="cartCount">0</span>
                     </button>
                 </div>
             </nav>
@@ -34,20 +34,41 @@
         <article id="home" class="view flex-1">
             <h1 class="font-bold">Welcome to the Store</h1> <!--Todo: Add some actual content here-->
         </article>
-        <article id="category" class="view hidden">   
-            <h1>You're in category!</h1>
-            <div id="categoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"></div>
+        <article id="category" class="view hidden">
+            <h1 class="text-3xl font-bold mb-6">Categories</h1>
+            <div id="categoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
         </article>
-        <article id="browse" class="view hidden">   
-            <h1>You're in browse!</h1>
-            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"></div>
+        <article id="browse" class="view hidden">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <aside id="filterSidebar" class="md:col-span-1 bg-white p-4 rounded-xl border border-slate-200 h-fit">
+                    <h2 class="text-lg font-bold mb-4">Filters</h2>
+                    <div id="filterControls" class="space-y-4"></div>
+                </aside>
+
+                <section id="activeResults" class="md:col-span-3 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200">
+                        <div id="activeFilters" class="flex flex-wrap items-center gap-2"></div>
+                        <select id="sortedSelection" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm">
+                            <option value="title">Sort Product Name (A-Z)</option>
+                            <option value="price">Sort Product Price</option>
+                            <option value="category">Sort Product Category</option>
+                        </select>
+                    </div>
+                    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </section>
+            </div>
         </article>
+        
         <article id="product" class="view hidden">
-            <h1>Browse Product</h1>
+            <h1 class="text-3xl font-bold mb-4">Product Details</h1>
+            <div id="productDetail"></div>
         </article>
+
         <article id="cart" class="view hidden">
-            <h1>Shopping Cart</h1>
-        </article> 
+            <h1 class="text-3xl font-bold">Shopping Cart</h1>
+        </article>
+
+
         <article id="about" class="view hidden">
             <h1>About Us</h1>
             <p>This is our attempt to do well in COMP 3612's 2nd assignment, using javascript to make a single page application.</p>
